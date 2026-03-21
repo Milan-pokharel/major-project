@@ -13,7 +13,7 @@ class TorchCNNModel:
         self.model = CNN(num_classes=num_classes)
 
     def init_model(self):
-        pass  # model already initialized
+        pass  
 
     def get_weights(self):
         return {k: v.detach().cpu() for k, v in self.model.state_dict().items()}

@@ -86,9 +86,9 @@ class TorchHAM10000DatasetAdapter(DatasetAdapter):
             "num_classes": len(self.label_map),
         }
 
-    # ==========================
+
     # LOAD FULL DATASET (COORDINATOR ONLY)
-    # ==========================
+
     def load(self):
         print("[Dataset] Loading HAM10000 dataset on coordinator...")
 
@@ -124,9 +124,9 @@ class TorchHAM10000DatasetAdapter(DatasetAdapter):
 
         return self.X, self.y
 
-    # ==========================
+
     # FILE-BASED TRAIN / VAL / TEST SPLIT
-    # ==========================
+
     def create_splits(self, train_ratio=0.7, val_ratio=0.15):
         """
         Split by file paths only (no tensors).
@@ -151,9 +151,9 @@ class TorchHAM10000DatasetAdapter(DatasetAdapter):
             f"Test: {len(self.test_files)}"
         )
 
-    # ==========================
+  
     # POWER-AWARE TRAIN SPLIT
-    # ==========================
+ 
     def split(self, worker_power_map):
         """
         Split TRAIN files proportional to worker power.

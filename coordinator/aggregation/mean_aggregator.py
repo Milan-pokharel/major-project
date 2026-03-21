@@ -5,6 +5,14 @@ from common.ml_interfaces.aggregator import Aggregator
 
 class MeanAggregator(Aggregator):
     def aggregate(self, updates, weights):
+        if not updates:
+            raise RuntimeError("No updates received for aggregation")
+
+        reference_keys = set(next(iter(updates.values())).keys())
+
+        for wid, state_dict in updates.items():
+            if set(state_dict.keys()) != reference_keys:
+                raise ValueError(f"Inconsistent model keys from worker {wid}")
         total_weight = sum(weights.values())
 
         # clone first worker's full model

@@ -29,7 +29,7 @@ st.set_page_config(
 
 DATA_ROOT = Path("data/raw")
 RESULTS_DIR = Path("results")
-MODEL_PATH = RESULTS_DIR / "final_global_model.pt"
+MODEL_PATH = RESULTS_DIR / "final_global_model_1.pt"
 LOG_PATH = RESULTS_DIR / "training_log.json"
 
 
@@ -87,9 +87,7 @@ st.sidebar.markdown("**Model:** ResNet18 (Pretrained)")
 st.sidebar.markdown("**Training:** Distributed, Synchronous")
 
 
-# ======================================================
-# PAGE: OVERVIEW
-# ======================================================
+
 if page == "Overview":
     st.title("Distributed Machine Learning – HAM10000")
     st.markdown(
@@ -181,9 +179,7 @@ elif page == "Validation & Test":
     st.dataframe(pd.DataFrame(report).transpose())
 
 
-# ======================================================
-# PAGE: TRAINING METRICS
-# ======================================================
+
 elif page == "Training Metrics":
     st.title("📈 Training Progress")
 

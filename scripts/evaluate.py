@@ -1,9 +1,13 @@
 #scripts/evaluate.py
 import torch
 from pathlib import Path
+import seaborn as sns
 from PIL import Image
 import pandas as pd
 from torchvision import transforms
+from sklearn.metrics import confusion_matrix, classification_report
+import seaborn as sns
+import matplotlib.pyplot as plt
 
 from common.models.torch_resnet_model import TorchResNetModel
 from coordinator.datasets.torch_ham10000_adapter import TorchHAM10000DatasetAdapter
@@ -13,7 +17,7 @@ from coordinator.datasets.torch_ham10000_adapter import TorchHAM10000DatasetAdap
 # CONFIG
 # ==================================================
 DATA_ROOT = Path("data/raw")
-MODEL_PATH = Path("results/final_global_model_1.pt")
+MODEL_PATH = Path("results/final_global_model.pt")
 IMAGE_SIZE = 224
 DEVICE = "cpu"   # keep cpu for evaluation stability
 
@@ -93,6 +97,8 @@ print(f"[Eval] Test samples: {len(test_files)}")
 # ==================================================
 correct = 0
 total = 0
+y_true = []
+y_pred = []
 
 with torch.no_grad():
     for img_path in test_files:
@@ -107,9 +113,37 @@ with torch.no_grad():
         correct += int(pred == true_label)
         total += 1
 
+        y_true.append(true_label)
+        y_pred.append(pred)
+
 
 accuracy = (correct / total) * 100
 print("\n===================================")
 print(f"✅ FINAL TEST ACCURACY: {accuracy:.2f}%")
 print(f"✅ Correct: {correct} / {total}")
 print("===================================")
+
+
+
+# 1) classification report
+print("Classification report:")
+print(classification_report(y_true, y_pred, target_names=list(CLASS_MAP.keys())))
+
+# 2) confusion matrix
+cm = confusion_matrix(y_true, y_pred, labels=list(INV_CLASS_MAP.keys()))
+
+plt.figure(figsize=(10, 8))
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt="d",
+    cmap="Blues",
+    xticklabels=[INV_CLASS_MAP[i] for i in range(len(INV_CLASS_MAP))],
+    yticklabels=[INV_CLASS_MAP[i] for i in range(len(INV_CLASS_MAP))],
+)
+plt.xlabel("Predicted")
+plt.ylabel("True")
+plt.title("HAM10000 Confusion Matrix")
+plt.tight_layout()
+plt.savefig("results/confusion_matrix.png", dpi=150)
+plt.show()

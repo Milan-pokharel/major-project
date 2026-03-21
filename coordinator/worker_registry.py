@@ -68,11 +68,9 @@ class WorkerRegistry:
         self.commands[worker_id] = command
 
     def get_command(self, worker_id):
-        """
-        Always return a valid command dict.
-        Never return None.
-        """
-        return self.commands.get(worker_id, {"cmd": "WAIT"})
+        cmd = self.commands.get(worker_id, {"cmd": "WAIT"})
+        self.commands[worker_id] = {"cmd": "WAIT"}  # clear after fetch
+        return cmd
 
     # ==========================
     # STATE UPDATES

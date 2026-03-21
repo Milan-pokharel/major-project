@@ -17,6 +17,7 @@ def validate_model(model, val_files, csv_path, image_size=224):
     ])
 
     df = pd.read_csv(csv_path)
+    label_lookup = dict(zip(df["image_id"], df["dx"]))
 
     class_map = {
         "akiec": 0,
@@ -40,9 +41,7 @@ def validate_model(model, val_files, csv_path, image_size=224):
             pred = output.argmax(dim=1).item()
 
             image_id = img_path.stem
-            true = class_map[
-                df[df["image_id"] == image_id].iloc[0]["dx"]
-            ]
+            true = class_map[label_lookup[image_id]]
 
             correct += int(pred == true)
             total += 1
